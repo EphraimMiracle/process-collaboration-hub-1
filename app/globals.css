@@ -1,0 +1,20 @@
+@import "tailwindcss";
+@theme {
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --color-primary: #015072; --color-primary-hover: #0b5f85; --color-primary-soft: #e6f0f5;
+  --color-accent: #ffcc04; --color-olive: #cdb41a; --color-warning-soft: #fff6cc; --color-warning-text: #6b5b00;
+  --color-success: #366a5b; --color-success-soft: #e7f1ee; --color-danger: #b42318; --color-danger-soft: #fee4e2;
+  --color-foreground: #0f172a; --color-muted: #475569; --color-border: #e2e8f0; --color-input: #64748b;
+  --color-background: #f3f7f9; --color-subtle: #f1f5f9;
+  --shadow-card: 0 1px 2px rgb(15 23 42 / .05), 0 8px 24px rgb(1 80 114 / .06);
+}
+@layer base {
+  body { @apply bg-background font-sans text-sm leading-5 text-foreground; }
+  button:not(:disabled) { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+  [data-dark] :focus-visible { outline-color: var(--color-accent); }
+}
+/* selectable text layer over each PDF page */
+.textLayer { position: absolute; inset: 0; overflow: clip; line-height: 1; transform-origin: 0 0; text-align: initial; }
+.textLayer span, .textLayer br { color: transparent; position: absolute; white-space: pre; cursor: text; transform-origin: 0% 0%; }
+.textLayer ::selection { background: rgb(255 204 4 / .4); }
